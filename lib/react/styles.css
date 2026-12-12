@@ -1,0 +1,213 @@
+/*
+ * @handijitcom/domain-custom-field: the record form's custom inputs, the list cells, the detail list,
+ * the filter rows and the field editor. Every colour, space and type size is a token of
+ * @handijitcom/ui's design (--hd-*); the module only picks which one where. Import once, after
+ * @handijitcom/ui/styles.css and @handijitcom/app-kit/styles.css.
+ */
+
+/* ---------------------------------------------------------------- Record form */
+
+/* Two columns on a wide form, one on a narrow one; a long input takes the whole row. */
+.hd-custom-field-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--hd-space-3) var(--hd-space-4);
+  align-items: start;
+}
+
+.hd-custom-field-form__wide {
+  grid-column: 1 / -1;
+}
+
+.hd-custom-field-form__number input {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* ---------------------------------------------------------------- List cells */
+
+.hd-custom-field-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hd-custom-field-cell--number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Detail list */
+
+.hd-custom-field-details {
+  display: grid;
+  gap: var(--hd-space-1);
+  margin: 0;
+  font-size: var(--hd-type-small-size);
+  line-height: var(--hd-type-small-line-height);
+}
+
+.hd-custom-field-details__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 2fr) 3fr;
+  gap: var(--hd-space-3);
+}
+
+.hd-custom-field-details__row dt {
+  color: var(--hd-text-2);
+}
+
+.hd-custom-field-details__row dd {
+  margin: 0;
+  color: var(--hd-text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- Filters */
+
+.hd-custom-field-filters {
+  display: grid;
+  gap: var(--hd-space-2);
+  justify-items: start;
+}
+
+.hd-custom-field-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-2);
+}
+
+/* ---------------------------------------------------------------- Field editor */
+
+.hd-custom-field-editor {
+  display: grid;
+  gap: var(--hd-space-4);
+}
+
+.hd-custom-field-editor__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hd-space-3);
+}
+
+.hd-custom-field-editor__title {
+  margin: 0;
+  font-size: var(--hd-type-h4-size);
+  font-weight: var(--hd-type-h4-weight);
+  line-height: var(--hd-type-h4-line-height);
+  letter-spacing: var(--hd-type-h4-letter-spacing);
+}
+
+.hd-custom-field-editor__subtitle {
+  margin: 0;
+  color: var(--hd-text-2);
+  font-size: var(--hd-type-small-size);
+  font-weight: var(--hd-font-weight-semibold);
+}
+
+.hd-custom-field-editor__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-bg-surface);
+}
+
+.hd-custom-field-editor__row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--hd-space-3);
+  padding: var(--hd-space-2) var(--hd-space-3);
+}
+
+.hd-custom-field-editor__row + .hd-custom-field-editor__row {
+  border-top: 1px solid var(--hd-border);
+}
+
+.hd-custom-field-editor__row--archived {
+  color: var(--hd-text-3);
+}
+
+.hd-custom-field-editor__name {
+  display: grid;
+  min-width: 0;
+}
+
+.hd-custom-field-editor__label {
+  overflow: hidden;
+  font-weight: var(--hd-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hd-custom-field-editor__key {
+  color: var(--hd-text-3);
+  font-family: var(--hd-font-mono);
+  font-size: var(--hd-type-caption-size);
+}
+
+.hd-custom-field-editor__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-1);
+}
+
+.hd-custom-field-editor__actions {
+  display: flex;
+  gap: var(--hd-space-1);
+}
+
+/* ---------------------------------------------------------------- Field dialog */
+
+.hd-custom-field-dialog {
+  display: grid;
+  gap: var(--hd-space-4);
+}
+
+.hd-custom-field-dialog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--hd-space-3) var(--hd-space-4);
+  align-items: start;
+}
+
+.hd-custom-field-dialog__wide {
+  grid-column: 1 / -1;
+}
+
+.hd-custom-field-dialog__switches {
+  display: grid;
+  gap: var(--hd-space-2);
+}
+
+.hd-custom-field-dialog__choices {
+  display: grid;
+  gap: var(--hd-space-2);
+  margin: 0;
+  padding: var(--hd-space-3);
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius-sm);
+  justify-items: start;
+}
+
+.hd-custom-field-dialog__choices legend {
+  padding: 0 var(--hd-space-1);
+  color: var(--hd-text-2);
+  font-size: var(--hd-type-small-size);
+  font-weight: var(--hd-font-weight-semibold);
+}
+
+.hd-custom-field-dialog__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--hd-space-2);
+  width: 100%;
+}
+
+.hd-custom-field-dialog__choice--archived input {
+  color: var(--hd-text-3);
+  text-decoration: line-through;
+}

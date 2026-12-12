@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-12
+
+First release under the `@handijitcom` scope: previously `@handijit/domain-custom-field` 0.5.0,
+unpublished and used by no program, so the owner's decisions of 12 December 2026 are taken here:
+English names, one schema step and no move of older data. The three entries are the same
+(`@handijitcom/domain-custom-field`, `/sqlite`, `/react`). An archive build and this one were run
+side by side on 188,010 random calls of the pure functions and 60 random SQLite scenarios
+(5,436 store, host, filter, sort and uniqueness operations), names mapped; they differ only
+where listed below. [The README's migration table](./README.md#migrating-from-handijitdomain-custom-field-05)
+lists each change.
+
+### Changed
+
+- **Renamed** to `@handijitcom/domain-custom-field`; the entries import each other by the new
+  name. Peers: `@handijitcom/app-kit` ^1.0, `data` ^2.1, `decimal` ^1.0, `print` ^1.1, `tr`
+  ^1.1, `tr-codes` ^1.0, optional `ui` ^3.20.
+- **English names** (ORTAK §2): the tables are `customfield_definition` and
+  `customfield_schema` (module `customfield`, `CustomFieldId` = `Id<"customfield.definition">`),
+  the SQL function `customfield_fold`, `CUSTOM_FIELD_SCHEMA_V1_SQL` → `CUSTOM_FIELD_SCHEMA_SQL`.
+- **The host's columns are `custom_json` and `custom_search`** (were `ozel`, `ozel_search`):
+  the defaults of `customValueColumns`, `customValueColumnsSql`, `customValuesPatch`,
+  `reindexCustomValues` and `clearCustomValues`. New: `CUSTOM_VALUES_COLUMN`,
+  `CUSTOM_SEARCH_COLUMN` and `customSearchColumnOf` (a named column's search column drops a
+  `_json` suffix: `extra_json` → `extra_search`). The specification name stays `ozel_alanlar`.
+- **Refs are `custom.<key>`** (were `ozel.<key>`): `CUSTOM_FIELD_PREFIX`, `customFieldRef`,
+  `keyOfCustomFieldRef`, import field keys and list column and sort keys; an import field's
+  `type` is `custom:<type>`.
+- **Refusals follow ORTAK §10:** a `CustomFieldError` carries `details.reason`
+  (`invalid`, `fieldNotFound`, `removeNotAllowed`); removing an active or a package field is
+  `WRONG_STATUS` (was `CONFLICT`).
+- **ui 3:** the editor's package badge is a solid neutral badge and its required badge `ink`
+  (ui 3 has no `highlight` or `warning` tone); CSS classes are `hd-custom-field-*` and input
+  ids `custom-field-<key>`.
+- Typed days go through `@handijitcom/tr`'s `parseDateTr`, which also reads `31/12/2026`.
+
+### Fixed
+
+- A record whose JSON column is not JSON (a hand edit, a bad sync) failed every query that
+  touched it with SQLite's "malformed JSON": the list's filters and sort, `customValueTaken` and
+  `clearCustomValues`. The JSON functions now read such a record as one without values.
+- The field dialog's "Seçenek ekle" button submitted the dialog (ui 3's `Button` has no
+  default `type`), saving the half-filled field; every button of the editor and the filter rows
+  is now `type="button"`.
+
+### Removed
+
+- The `program-tools` contract step (D10) and its test-results report; the tests are unit tests
+  at 100 % coverage.
+
+[Unreleased]: https://github.com/handijit/domain-custom-field/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/handijit/domain-custom-field/releases/tag/v1.0.0
