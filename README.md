@@ -139,6 +139,10 @@ fields.create({
 });
 ```
 
+For an engine's migration chain, `CUSTOM_FIELD_MODULE` (same entry) declares the module as
+`@handijitcom/engine-kit`'s `defineEngineModule` takes it: `customfield`, layer `domain`, its tables
+and steps, nothing before it but `data` and `enginekit`.
+
 A sector package installs its fields at every start; it is idempotent:
 
 ```ts

@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- `CUSTOM_FIELD_MODULE` from `/sqlite`: the module (`customfield`) for `@handijitcom/engine-kit`'s migration
+  chain, so an engine declares it without an adapter.
+
 ## [1.0.0] - 2026-12-12
 
 First release under the `@handijitcom` scope: previously `@handijit/domain-custom-field` 0.5.0,
@@ -55,5 +62,6 @@ lists each change.
 - The `program-tools` contract step (D10) and its test-results report; the tests are unit tests
   at 100 % coverage.
 
-[Unreleased]: https://github.com/handijit/domain-custom-field/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/handijit/domain-custom-field/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/handijit/domain-custom-field/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/handijit/domain-custom-field/releases/tag/v1.0.0

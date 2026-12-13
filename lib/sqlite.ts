@@ -3,6 +3,7 @@
 // clearing of values through the host's own record store.
 export { clearCustomValues, reindexCustomValues } from "./sqlite/host-values";
 export {
+  CUSTOM_FIELD_MODULE,
   CUSTOM_FIELD_SCHEMA_SQL,
   CUSTOM_FIELD_SCHEMA_VERSION,
   customFieldSchemaVersion,
