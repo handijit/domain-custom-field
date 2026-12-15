@@ -122,7 +122,9 @@ const CustomFieldEditor = ({
           {words.packageBadge}
         </Badge>
       ) : null}
-      {field.required ? <Badge tone="ink">{words.requiredBadge}</Badge> : null}
+      {field.required ? (
+        <Badge tone="neutral">{words.requiredBadge}</Badge>
+      ) : null}
       {field.showInList ? (
         <Badge variant="outline">{words.listBadge}</Badge>
       ) : null}
