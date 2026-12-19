@@ -58,7 +58,7 @@ type CustomFieldEditorProps = {
   onReorder: (ids: CustomFieldId[]) => void | Promise<void>;
   onArchive: (id: CustomFieldId, version: number) => void | Promise<void>;
   onRestore: (id: CustomFieldId, version: number) => void | Promise<void>;
-  /** Shown, not changeable (an expired subscription). */
+  /** Shown, not changeable (the license is not in force). */
   isReadOnly?: boolean;
   testId?: string;
 };

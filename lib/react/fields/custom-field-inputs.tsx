@@ -37,7 +37,7 @@ type CustomFieldInputsProps = {
   onChange: (values: CustomFieldValues) => void;
   /** The messages of a refused save (`validateCustomValues`), by field key. */
   errors?: Readonly<Record<string, string>>;
-  /** Shown and focusable, not editable (an expired subscription). */
+  /** Shown and focusable, not editable (the license is not in force). */
   isReadOnly?: boolean;
   isDisabled?: boolean;
   /** The prefix of the inputs' ids (`<prefix>-<key>`); default `custom-field`. */
