@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-22
+
+### Fixed
+
+- The editor's "Yeni alan" is a secondary button, as every other "ekle" of a settings page: the page
+  keeps its one primary for what it saves (TASARIM section 12).
+
 ## [1.3.4] - 2026-12-19
 
 ### Changed

@@ -147,7 +147,7 @@ const CustomFieldEditor = ({
         <h2 className="hd-custom-field-editor__title">{words.title}</h2>
         <Button
           type="button"
-          variant={UIVariant.PRIMARY}
+          variant={UIVariant.SECONDARY}
           startIcon={<Plus aria-hidden />}
           disabled={isReadOnly}
           onClick={() => setDialog({ field: undefined })}
