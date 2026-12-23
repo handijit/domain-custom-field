@@ -24,11 +24,13 @@ import {
 } from "react-bootstrap-icons";
 
 import { useCustomFieldTexts } from "../texts-context";
-import type { SaveAnswer, ScopeOption } from "./field-dialog";
+import type { FieldOutput, SaveAnswer, ScopeOption } from "./field-dialog";
 import { FieldDialog } from "./field-dialog";
 
 /** The currencies a new money field offers by default. */
 const CURRENCIES: readonly string[] = ["TRY", "USD", "EUR", "GBP"];
+
+const NONE_HIDDEN: readonly FieldOutput[] = [];
 
 /** Props of `CustomFieldEditor`. */
 type CustomFieldEditorProps = {
@@ -43,6 +45,11 @@ type CustomFieldEditorProps = {
    * EUR and GBP.
    */
   currencies?: readonly string[];
+  /**
+   * Switches the program has no use for ("print" when it prints no field, "export" when it exports
+   * none): neither they nor their badges are shown. A field keeps the value it has. Default none.
+   */
+  hiddenSwitches?: readonly FieldOutput[];
   /**
    * Saves a new field (`store.create`); a thrown `CustomFieldError` shows its problems next to
    * their settings.
@@ -76,6 +83,7 @@ const CustomFieldEditor = ({
   fields,
   scopes = [],
   currencies = CURRENCIES,
+  hiddenSwitches = NONE_HIDDEN,
   onCreate,
   onUpdate,
   onReorder,
@@ -128,10 +136,10 @@ const CustomFieldEditor = ({
       {field.showInList ? (
         <Badge variant="outline">{words.listBadge}</Badge>
       ) : null}
-      {field.showInPrint ? (
+      {field.showInPrint && !hiddenSwitches.includes("print") ? (
         <Badge variant="outline">{words.printBadge}</Badge>
       ) : null}
-      {field.showInExport ? (
+      {field.showInExport && !hiddenSwitches.includes("export") ? (
         <Badge variant="outline">{words.exportBadge}</Badge>
       ) : null}
     </span>
@@ -160,7 +168,9 @@ const CustomFieldEditor = ({
         <EmptyState
           size="sm"
           title={words.empty}
-          description={words.emptyHint}
+          description={
+            hiddenSwitches.length === 0 ? words.emptyHint : words.emptyHintPlain
+          }
         />
       ) : (
         <ul className="hd-custom-field-editor__list" aria-label={words.title}>
@@ -260,6 +270,7 @@ const CustomFieldEditor = ({
           siblings={fields}
           scopes={scopes}
           currencies={currencies}
+          hiddenSwitches={hiddenSwitches}
           onCreate={onCreate}
           onUpdate={onUpdate}
           onClose={() => setDialog(null)}

@@ -85,6 +85,53 @@ const rows = (name = "Özel alanlar") =>
     );
 
 describe("CustomFieldEditor", () => {
+  test("hides the switch and the badge the program has no use for, and keeps the field's value", async () => {
+    const onUpdate = vi.fn();
+    const seed = [
+      {
+        entity: ENTITY,
+        key: "renk",
+        label: "Renk",
+        type: "text",
+        showInPrint: true,
+      },
+    ] as CustomFieldInput[];
+    const shown = () =>
+      ["Çıktıda", "Dışa aktarımda"].filter(
+        (badge) => screen.queryByText(badge) !== null
+      );
+    const switches = () =>
+      [/Çıktılarda/, /dışa aktarımına/].map(
+        (name) => screen.queryByRole("switch", { name }) !== null
+      );
+    const { rerender } = render(<Wired seed={seed} />);
+    expect(shown()).toEqual(["Çıktıda", "Dışa aktarımda"]);
+    rerender(<Wired hiddenSwitches={["print"]} />);
+    expect(shown()).toEqual(["Dışa aktarımda"]);
+    await click(screen.getByRole("button", { name: "Düzenle: Renk" }));
+    expect(switches()).toEqual([false, true]);
+    await click(screen.getByRole("button", { name: "Vazgeç" }));
+    rerender(
+      <Wired hiddenSwitches={["print", "export"]} onUpdate={onUpdate} />
+    );
+    expect(shown()).toEqual([]);
+    await click(screen.getByRole("button", { name: "Düzenle: Renk" }));
+    expect(switches()).toEqual([false, false]);
+    type(/^Alan adı|^Ad/, "Renk kodu");
+    await save();
+    expect(onUpdate.mock.calls[0]?.[2]).toMatchObject({
+      label: "Renk kodu",
+      showInPrint: true,
+      showInExport: true,
+    });
+  });
+
+  test("promises no column or line where a switch is hidden", () => {
+    render(<Wired hiddenSwitches={["export"]} />);
+    expect(screen.queryByText(/Excel'de sütun/)).toBeNull();
+    expect(screen.getByText(/kayıt kartına alan olarak/)).toBeTruthy();
+  });
+
   test("empty, then a new field of each kind through the dialog", async () => {
     render(<Wired />);
     expect(screen.getByText("Henüz özel alan yok")).toBeTruthy();

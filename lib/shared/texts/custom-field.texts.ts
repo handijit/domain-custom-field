@@ -38,6 +38,8 @@ type CustomFieldTexts = {
     add: string;
     empty: string;
     emptyHint: string;
+    /** The same where the program hides a switch (1.4). */
+    emptyHintPlain: string;
     edit: string;
     archive: string;
     restore: string;
@@ -216,6 +218,8 @@ const CUSTOM_FIELD_TEXTS: CustomFieldTexts = {
     empty: "Henüz özel alan yok",
     emptyHint:
       "İşinize özgü bilgileri (renk kodu, ruhsat numarası, yazar) kayıt kartına alan olarak ekleyin. Alanlar listede sütun, çıktıda satır, Excel'de sütun olur.",
+    emptyHintPlain:
+      "İşinize özgü bilgileri (renk kodu, ruhsat numarası, yazar) kayıt kartına alan olarak ekleyin.",
     edit: "Düzenle",
     archive: "Arşivle",
     restore: "Geri al",

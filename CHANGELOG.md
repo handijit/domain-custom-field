@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- `CustomFieldEditor`'s `hiddenSwitches` (`"print"`, `"export"`): a program that prints or exports no custom
+  field hides that switch and its badge, each on its own. A field keeps the value it has. Without it nothing
+  changes. The empty screen then says `emptyHintPlain`, which promises no line or column.
+
 ## [1.3.6] - 2026-12-22
 
 ### Changed

@@ -12,7 +12,11 @@ export {
 } from "./react/texts-context";
 
 export type { CustomFieldEditorProps } from "./react/editor/custom-field-editor";
-export type { SaveAnswer, ScopeOption } from "./react/editor/field-dialog";
+export type {
+  FieldOutput,
+  SaveAnswer,
+  ScopeOption,
+} from "./react/editor/field-dialog";
 export type { CustomFieldColumnsOptions } from "./react/fields/custom-field-columns";
 export type { CustomFieldDetailsProps } from "./react/fields/custom-field-details";
 export type { CustomFieldInputsProps } from "./react/fields/custom-field-inputs";

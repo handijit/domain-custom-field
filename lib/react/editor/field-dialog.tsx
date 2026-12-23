@@ -48,6 +48,9 @@ type ScopeOption = { value: string; label: string };
  */
 type SaveAnswer = void | Promise<void>;
 
+/** Where a field's value goes out: a printed page or label, an Excel or CSV file. */
+type FieldOutput = "print" | "export";
+
 type FieldDialogProps = {
   /** The field being edited, or undefined for a new one. */
   field: CustomFieldDefinition | undefined;
@@ -56,6 +59,7 @@ type FieldDialogProps = {
   siblings: readonly CustomFieldDefinition[];
   scopes: readonly ScopeOption[];
   currencies: readonly string[];
+  hiddenSwitches: readonly FieldOutput[];
   onCreate: (input: CustomFieldInput) => SaveAnswer;
   onUpdate: (
     id: CustomFieldId,
@@ -181,6 +185,7 @@ const FieldDialog = ({
   siblings,
   scopes,
   currencies,
+  hiddenSwitches,
   onCreate,
   onUpdate,
   onClose,
@@ -659,20 +664,24 @@ const FieldDialog = ({
               change({ showInList: event.currentTarget.checked })
             }
           />
-          <Switch
-            label={words.showInPrint}
-            checked={state.showInPrint}
-            onChange={(event) =>
-              change({ showInPrint: event.currentTarget.checked })
-            }
-          />
-          <Switch
-            label={words.showInExport}
-            checked={state.showInExport}
-            onChange={(event) =>
-              change({ showInExport: event.currentTarget.checked })
-            }
-          />
+          {hiddenSwitches.includes("print") ? null : (
+            <Switch
+              label={words.showInPrint}
+              checked={state.showInPrint}
+              onChange={(event) =>
+                change({ showInPrint: event.currentTarget.checked })
+              }
+            />
+          )}
+          {hiddenSwitches.includes("export") ? null : (
+            <Switch
+              label={words.showInExport}
+              checked={state.showInExport}
+              onChange={(event) =>
+                change({ showInExport: event.currentTarget.checked })
+              }
+            />
+          )}
           <Switch
             label={words.searchable}
             checked={state.searchable}
@@ -691,5 +700,5 @@ const FieldDialog = ({
   );
 };
 
-export type { SaveAnswer, ScopeOption };
+export type { FieldOutput, SaveAnswer, ScopeOption };
 export { FieldDialog };

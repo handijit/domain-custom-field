@@ -243,6 +243,8 @@ import {
     onReorder={(ids) => api.customFields.reorder("product.product", ids)}
     onArchive={(id, version) => api.customFields.archive(id, version)}
     onRestore={(id, version) => api.customFields.restore(id, version)}
+    // A program that prints no custom field: no switch, no badge (default: both are shown)
+    hiddenSwitches={["print"]}
   />
 </CustomFieldTextsProvider>;
 
